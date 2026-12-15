@@ -8,5 +8,7 @@ __pycache__/
 Thumbs.db
 *.mp4
 
+!her-garden/public/her-garden-reel.mp4
+
 stills/
 !krishna-beats/src/kling.mp4
