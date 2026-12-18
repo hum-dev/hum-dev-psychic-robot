@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Krishna · Beat-Synced Reel</title>
+  </head>
+  <body>
+    <main>
+      <h1>Krishna · Beat-Synced Reel</h1>
+      <p>
+        This project renders a beat-synced reel with Python. The hosted source
+        is not itself a browser animation; use the included scripts to render
+        the full video locally.
+      </p>
+
+      <p>
+        <a href="./Krishna_Reel_Prompts_and_Code.pdf">Open the full guide (PDF)</a>
+        · <a href="./README.md">Project instructions</a>
+      </p>
+
+      <h2>Source clip</h2>
+      <video controls playsinline preload="metadata" poster="./src/krishna_open.png">
+        <source src="./src/kling.mp4" type="video/mp4" />
+        Your browser does not support embedded video.
+      </video>
+      <p>Five-second source clip used for the eyes-opening transition.</p>
+
+      <h2>Project files</h2>
+      <ul>
+        <li><a href="./krishna_beats.py">Beat-synced reel renderer</a></li>
+        <li><a href="./krishna_code.py">Code-version reel</a></li>
+        <li><a href="./krishna_audio.py">Soundtrack generator</a></li>
+        <li><a href="./src/krishna_open.png">Krishna source image</a></li>
+        <li><a href="./src/silhouette.png">Silhouette source image</a></li>
+      </ul>
+
+      <h2>Render locally</h2>
+      <p>Install the dependencies listed in the README, then run:</p>
+      <pre><code>python krishna_beats.py --render krishna_video.mp4</code></pre>
+    </main>
+  </body>
+</html>
