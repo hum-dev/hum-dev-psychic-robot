@@ -5,7 +5,7 @@ FPS, DUR = 30, 20
 # start the site first (npm run dev), then: python render.py
 # needs: pip install playwright imageio-ffmpeg && playwright install chromium
 PORT = os.environ.get('PORT', '5173')
-JOBS = [(f'http://localhost:{PORT}/?reel&code&render&q=high', 'her_garden_reel.mp4')]
+JOBS = [(f'http://localhost:{PORT}/?reel&code&render&q=high', 'her-garden-reel.mp4')]
 ff = imageio_ffmpeg.get_ffmpeg_exe()
 for url, name in JOBS:
     HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,5 +24,5 @@ for url, name in JOBS:
             pg.screenshot(path=f, type='jpeg', quality=92)
             if i % 30 == 0: print(name, i, f'{time.time() - t0:.0f}s', flush=True)
         b.close()
-    subprocess.run([ff, '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', f'{out}/f%04d.jpg', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', os.path.join(HERE, name)], check=True)
+    subprocess.run([ff, '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', f'{out}/f%04d.jpg', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', os.path.join(HERE, 'public', name)], check=True)
     print('DONE', name, flush=True)

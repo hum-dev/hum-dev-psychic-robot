@@ -29,6 +29,7 @@ Then open one of these in Chrome:
 
 The reel plays by itself and loops every 20 seconds.
 Add `&q=medium` or `&q=low` to the link if your laptop is slow, for example `http://localhost:5173/?reel&code&q=medium`.
+On the hosted reel, select **Download video** to save the MP4.
 
 ## Make it yours ✏️
 | What to change | Where |
@@ -47,7 +48,7 @@ pip install playwright imageio-ffmpeg
 playwright install chromium
 python render.py
 ```
-You get `her_garden_reel.mp4` (1080×1920, 30 fps).
+The MP4 is written to `public/her-garden-reel.mp4` (1080×1920, 30 fps), ready to serve and download with the site. Regenerate it after changing the reel.
 
 ## Files
 - `src/night/`: the reel
