@@ -27,9 +27,9 @@ Then open one of these in Chrome:
 | http://localhost:5173/?reel | the reel full screen, no code editor |
 | http://localhost:5173/ | the interactive garden: scroll to walk, click a flower |
 
-The reel plays by itself and loops every 20 seconds.
+The reels play by themselves and loop every 20 seconds.
 Add `&q=medium` or `&q=low` to the link if your laptop is slow, for example `http://localhost:5173/?reel&code&q=medium`.
-On the hosted reel, select **Download video** to save the MP4.
+On the hosted reel, choose **Download reel + code** for the reel layout or **Bloom Valley · no tag** for the full-screen garden without the watermark.
 
 ## Make it yours ✏️
 | What to change | Where |
@@ -48,7 +48,7 @@ pip install playwright imageio-ffmpeg
 playwright install chromium
 python render.py
 ```
-The MP4 is written to `public/her-garden-reel.mp4` (1080×1920, 30 fps), ready to serve and download with the site. Regenerate it after changing the reel.
+The MP4s are written to `public/her-garden-reel.mp4` and `public/her-garden-bloom-valley.mp4` (1080×1920, 30 fps), ready to serve and download with the site. Regenerate them after changing the reel.
 
 ## Files
 - `src/night/`: the reel
