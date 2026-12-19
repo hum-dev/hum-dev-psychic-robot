@@ -85,7 +85,7 @@ export function CodeEditor() {
         <div className="bar"><i style={{ background: '#ff5f57' }} /><i style={{ background: '#febc2e' }} /><i style={{ background: '#28c840' }} /><span>her-garden — three.js</span></div>
         <div id="tabs" />
         <div id="code" />
-        <div id="st"><span className="g">● live</span><span id="stf">JavaScript</span><span id="stl" /><span style={{ marginLeft: 'auto' }}>@arpita_techai</span></div>
+        <div id="st"><span className="g">● live</span><span id="stf">JavaScript</span><span id="stl" /><span style={{ marginLeft: 'auto' }}>@hum_dev</span></div>
       </div>
     </>
   )
