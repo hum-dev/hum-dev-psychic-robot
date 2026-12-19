@@ -122,18 +122,24 @@ export function ReelCamera() {
 /** titles for the reel (DOM, over the canvas) */
 export function ReelOverlay() {
   const sh = '0 2px 22px rgba(60,20,0,.45), 0 1px 3px rgba(0,0,0,.25)'
-  const downloadable = !new URLSearchParams(window.location.search).has('render')
+  const params = new URLSearchParams(window.location.search)
+  const downloadable = !params.has('render')
+  const showWatermark = !params.has('notag')
+  const downloadLinkStyle = { padding: '10px 14px', border: '1px solid rgba(255,255,255,.72)', borderRadius: 999, background: 'rgba(25,20,17,.62)', color: '#fff', font: '600 13px Manrope', textDecoration: 'none', pointerEvents: 'auto', textShadow: '0 1px 4px rgba(0,0,0,.4)' }
   return (
     <div id="reel-ov" style={{ position: 'fixed', left: 0, right: 0, top: 0, height: CODE ? SCENE_H : '100%', overflow: 'hidden', pointerEvents: 'none', color: '#fff', textAlign: 'center' }}>
       <div id="r-clock" style={{ position: 'absolute', top: 60, left: 0, right: 0, font: '600 15px Manrope', letterSpacing: 5, opacity: 0, textShadow: '0 1px 8px rgba(0,0,0,.4)' }} />
       <div id="r-shade" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 520, background: 'linear-gradient(rgba(45,18,4,.42), rgba(45,18,4,.18) 55%, transparent)', opacity: 0 }} />
-      {downloadable && <a href="./her-garden-reel.mp4" download="her-garden-reel.mp4" style={{ position: 'absolute', top: 24, right: 24, zIndex: 2, padding: '10px 16px', border: '1px solid rgba(255,255,255,.72)', borderRadius: 999, background: 'rgba(25,20,17,.62)', color: '#fff', font: '600 13px Manrope', textDecoration: 'none', pointerEvents: 'auto', textShadow: '0 1px 4px rgba(0,0,0,.4)' }}>Download video</a>}
+      {downloadable && <div style={{ position: 'absolute', top: 24, right: 24, zIndex: 2, display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap' }}>
+        <a href="./her-garden-reel.mp4" download="her-garden-reel.mp4" style={downloadLinkStyle}>Download reel + code</a>
+        <a href="./her-garden-bloom-valley.mp4" download="her-garden-bloom-valley.mp4" style={downloadLinkStyle}>Bloom Valley · no tag</a>
+      </div>}
       <div id="r-title" style={{ position: 'absolute', top: 150, left: 40, right: 40, textShadow: sh, opacity: 0 }}>
         <div style={{ font: '600 15px Manrope', letterSpacing: 6, opacity: 0.9, marginBottom: 14 }}>POV</div>
         <div style={{ font: '600 50px/1.02 "Cormorant Garamond"' }}>she loves flowers…</div>
         <div style={{ font: 'italic 500 31px/1.15 "Cormorant Garamond"', marginTop: 12 }}>so I coded her a garden<br />that never wilts</div>
       </div>
-      <div id="r-wm" style={{ position: 'absolute', bottom: CODE ? 22 : 300, left: 0, right: 0, font: '600 17px Manrope', letterSpacing: 1.5, color: 'rgba(255,255,255,.62)', textShadow: '0 1px 6px rgba(0,0,0,.35)' }}>@hum_dev</div>
+      {showWatermark && <div id="r-wm" style={{ position: 'absolute', bottom: CODE ? 22 : 300, left: 0, right: 0, font: '600 17px Manrope', letterSpacing: 1.5, color: 'rgba(255,255,255,.62)', textShadow: '0 1px 6px rgba(0,0,0,.35)' }}>@hum_dev</div>}
     </div>
   )
 }
